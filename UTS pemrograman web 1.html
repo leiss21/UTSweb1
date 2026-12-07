@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adidas Official Store - UTS Pemrograman Web 1</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background-color: #000;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 4px solid #0056b3;
+        }
+
+        header h1 {
+            font-size: 28px;
+            letter-spacing: 2px;
+        }
+
+        /* Marquee Running Text */
+        .promo-marquee {
+            background-color: #111;
+            color: #ffeb3b;
+            padding: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* Menu Navigasi */
+        nav {
+            background-color: #222;
+            display: flex;
+            justify-content: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: #fff;
+            padding: 14px 20px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #0056b3;
+        }
+
+        /* Main Container: Sidebar Left - Content - Sidebar Right */
+        .main-wrapper {
+            display: flex;
+            max-width: 1200px;
+            margin: 20px auto;
+            gap: 15px;
+            padding: 0 10px;
+        }
+
+        /* Sidebar Styling */
+        aside.sidebar {
+            flex: 1;
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        aside h3 {
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        aside ul {
+            list-style: none;
+        }
+
+        aside ul li {
+            margin-bottom: 8px;
+        }
+
+        aside ul li a {
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        aside ul li a:hover {
+            color: #0056b3;
+            font-weight: bold;
+        }
+
+        .image-link-box {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .image-link-box img {
+            width: 100%;
+            max-width: 180px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            transition: transform 0.2s;
+        }
+
+        .image-link-box img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Main Content Area */
+        main.content {
+            flex: 3;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #000;
+            color: #000;
+        }
+
+        /* Grid Katalog Produk (9 Produk) */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .product-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 12px;
+            text-align: center;
+            background-color: #fafafa;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .product-card h4 {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .product-card .price {
+            color: #d9534f;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .btn-buy {
+            display: inline-block;
+            background-color: #000;
+            color: #fff;
+            padding: 8px 14px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .btn-buy:hover {
+            background-color: #0056b3;
+        }
+
+        /* Detail Produk Layout (Gambar Kiri, Detail Kanan) */
+        .detail-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+            background: #fdfdfd;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+        }
+
+        .detail-left {
+            flex: 1;
+        }
+
+        .detail-left img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .detail-right {
+            flex: 1.5;
+        }
+
+        .detail-right h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .detail-right .price {
+            font-size: 18px;
+            color: #d9534f;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .detail-right p {
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .spec-list {
+            margin-left: 18px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="number"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        /* Form Transaksi */
+        .transaction-form {
+            background-color: #f9f9f9;
+            padding: 18px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            margin-bottom: 30px;
+        }
+
+        .btn-submit {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-submit:hover {
+            background-color: #218838;
+        }
+
+        /* Section Profile & Contact */
+        .profile-box {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            background-color: #f4f6f9;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .profile-box img {
+            width: 120px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 2px solid #000;
+        }
+
+        .profile-info table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .profile-info td {
+            padding: 4px 8px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>ADIDAS OFFICIAL FOOTWEAR STORE</h1>
+        <p>Pusat Sepatu Olahraga & Lifestyle Original</p>
+    </header>
+
+    <!-- MARQUEE (TEKS BERJALAN) -->
+    <div class="promo-marquee">
+        <marquee behavior="scroll" direction="left">
+            🔥 PROMO BUY 2 GET ADDITIONAL 20% !!! 🔥
+        </marquee>
+    </div>
+
+    <!-- MENU NAVIGASI METODE ANCHOR (SINGLE PAGE) -->
+    <nav>
+        <a href="#katalog">Katalog Produk</a>
+        <a href="#detail">Detail Produk</a>
+        <a href="#transaksi">Form Transaksi</a>
+        <a href="#tentang">Tentang Kami</a>
+        <a href="#kontak">Kontak & Biodata</a>
+    </nav>
+
+    <!-- MAIN WRAPPER (SIDEBAR LEFT - CONTENT - SIDEBAR RIGHT) -->
+    <div class="main-wrapper">
+
+        <!-- SIDEBAR KIRI -->
+        <aside class="sidebar">
+            <h3>Kategori Produk</h3>
+            <ul>
+                <li><a href="#katalog">Adidas Originals</a></li>
+                <li><a href="#katalog">Running Shoes</a></li>
+                <li><a href="#katalog">Football & Cleats</a></li>
+                <li><a href="#katalog">Basketball Classic</a></li>
+                <li><a href="#katalog">Skateboarding</a></li>
+            </ul>
+
+            <h3 style="margin-top: 20px;">Link Resmi Adidas Partner</h3>
+            <div class="image-link-box">
+                <a href="https://www.adidas.co.id" target="_blank" title="Kunjungi Website Resmi Adidas">
+                    <img src="https://www.image2url.com/r2/default/images/1796626035335-05b90411-5c8e-4403-9219-8e76f3c3ef48.jpg" alt="Adidas Official Link">
+                </a>
+                <p style="font-size: 11px; color: #666; margin-top: 5px;">Klik gambar untuk mengunjungi website resmi Adidas</p>
+            </div>
+        </aside>
+
+        <!-- KONTEN UTAMA -->
+        <main class="content">
+
+            <!-- 1. HALAMAN KATALOG PRODUK (MINIMAL 9 PRODUK) -->
+            <section id="katalog">
+                <h2 class="section-title">Katalog Produk Sepatu Adidas</h2>
+                <div class="product-grid">
+                    
+                    <!-- Produk 1 -->
+                    <div class="product-card">
+                        <img src="https://cdn.phototourl.com/anon/2026-12-07-748f96cb-462f-4f6c-b228-a1d08c4e62a6.jpg" alt="Adidas Samba OG">
+                        <h4>Adidas Samba OG</h4>
+                        <div class="price">Rp 2.200.000</div>
+                        <a href="#detail" class="btn-buy">Beli Sekarang</a>
+                    </div>
+
+                    <!-- Produk 2 -->
+                    <div class="product-card">
+                        <img src="https://cdn.phototourl.com/anon/2026-12-07-2a9e3fa0-6f73-4a43-a48f-ea99e2aad8e1.jpg" alt="Adidas Gazelle">
+                        <h4>Adidas Gazelle Indoor</h4>
+                        <div class="price">Rp 1.900.000</div>
+                        <a href="#detail" class="btn-buy">Beli Sekarang</a>
+                    </div>
+
+                    <!-- Produk 3 -->
+                    <div class="product-card">
+                        <img src="https://cdn.phototourl.com/anon/2026-12-07-c78e5122-b5a9-4c20-82ea-82afac7d3615.jpg" alt="Adidas Ultraboost">
+                        <h4>Adidas Ultraboost Light</h4>
+                        <div class="price">Rp 3.300.000</div>
+                        <a href="#detail" class="btn-buy">Beli Sekarang</a>
+                    </div>
+
+                    <!-- Produk 4 -->
+                    <div class="product-card">
+                        <img src="https://cdn.phototourl.com/anon/2026-12-07-69ef9305-acb4-48bf-8a6c-a72edd4089bd.jpg" alt="Adidas Stan Smith">
+                        <h4>Adidas Stan Smith Classic</h4>
+                        <div class="price">Rp 1.700.000</div>
+                        <a href="#detail" class="btn-buy">Beli Sekarang</a>
+                    </div>
+
+                    <!-- Produk 5 -->
+                    <div class="product-card">
+                        <img src="https://cdn.phototourl.com/anon/2026-12-07-7a4cc402-6c4f-4035-81bb-acb003f87f25.jpg" alt="Adidas Campus 00s">
+                        <h4>Adidas Campus 00s</h4>
+                        <div class="price">Rp 1.800.000</div>
+                        <a href="#detail" class="btn-buy">Beli Sekarang</a>
+                    </div>
+
+                    <!-- Produk 6 -->
+                    <div class="product-card">
+                        <img src="https://cdn.phototourl.com/anon/2026-12-07-ae529755-b726-4811-84d8-6357f17b032a.jpg" alt="Adidas Superstar">
+                        <h4>Adidas Superstar Icon</h4>
+                        <div class="price">Rp 1.600.000</div>
+                        <a href="#detail" class="btn-buy">Beli Sekarang</a>
+                    </div>
+
+                    <!-- Produk 7 -->
+                    <div class="product-card">
+                        <img src="https://cdn.phototourl.com/anon/2026-12-07-8fec157a-e773-490b-8f56-7b19ff2e1576.jpg" alt="Adidas NMD_R1">
+                        <h4>Adidas NMD_R1 V2</h4>
+                        <div class="price">Rp 2.400.000</div>
+                        <a href="#detail" class="btn-buy">Beli Sekarang</a>
+                    </div>
+
+                    <!-- Produk 8 -->
+                    <div class="product-card">
+                        <img src="https://cdn.phototourl.com/anon/2026-12-07-ea8e8bae-266c-4511-a91a-75d02384ffcc.jpg" alt="Adidas Forum Low">
+                        <h4>Adidas Forum Low Classic</h4>
+                        <div class="price">Rp 1.750.000</div>
+                        <a href="#detail" class="btn-buy">Beli Sekarang</a>
+                    </div>
+
+                    <!-- Produk 9 -->
+                    <div class="product-card">
+                        <img src="https://cdn.phototourl.com/anon/2026-12-07-f99cdd8b-f4ad-4886-907c-75cb6877474d.jpg" alt="Adidas Handball Spezial">
+                        <h4>Adidas Handball Spezial</h4>
+                        <div class="price">Rp 2.000.000</div>
+                        <a href="#detail" class="btn-buy">Beli Sekarang</a>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 2. HALAMAN DETAIL PRODUK -->
+            <section id="detail">
+                <h2 class="section-title">Detail Produk Pilihan</h2>
+                <div class="detail-container">
+                    <div class="detail-left">
+                        <img src="https://www.image2url.com/r2/default/images/1796626351140-59147056-c569-4555-82c3-a956b85a9413.jpg" alt="Detail Adidas Samba OG">
+                    </div>
+                    <div class="detail-right">
+                        <h3>Adidas Samba OG (Core Black / Footwear White)</h3>
+                        <div class="price">Rp 2.200.000</div>
+                        <p><strong>Deskripsi Produk:</strong><br>
+                        Didesain pertama kali untuk lapangan sepak bola indoor, Adidas Samba OG kini menjadi ikon streetwear global. Menggunakan upper bahan kulit asli berkualitas tinggi yang kokoh dengan balutan suede premium di bagian overlay ujung sepatu.</p>
+
+                        <p><strong>Spesifikasi Sepatu:</strong></p>
+                        <ul class="spec-list">
+                            <li>Bahan Upper: Full Grain Leather + Suede Overlay</li>
+                            <li>Lining: Textile Comfortable Lining</li>
+                            <li>Outsole: Rubber Gum Outsole Cokelat Klasik</li>
+                            <li>Fit: Regular Fit dengan Tali Sepatu Pipih</li>
+                            <li>Warna: Core Black / Cloud White / Gum</li>
+                        </ul>
+
+                        <form action="#transaksi" method="get">
+                            <div class="form-group">
+                                <label for="ukuran_detail">Pilih Ukuran Sepatu (Size EU):</label>
+                                <select id="ukuran_detail" name="ukuran">
+                                    <option value="39">EU 39 (24.5 cm)</option>
+                                    <option value="40">EU 40 (25.0 cm)</option>
+                                    <option value="41" selected>EU 41 (26.0 cm)</option>
+                                    <option value="42">EU 42 (26.5 cm)</option>
+                                    <option value="43">EU 43 (27.5 cm)</option>
+                                    <option value="44">EU 44 (28.0 cm)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="jumlah_detail">Jumlah Pasang:</label>
+                                <input type="number" id="jumlah_detail" name="jumlah" value="1" min="1" max="5">
+                            </div>
+
+                            <a href="#transaksi" class="btn-buy" style="display: inline-block; margin-top: 10px;">Lanjut ke Pembayaran</a>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. HALAMAN INPUT TRANSAKSI / RESERVASI -->
+            <section id="transaksi">
+                <h2 class="section-title">Formulir Pemesanan Transaksi</h2>
+                <div class="transaction-form">
+                    <form action="#" method="post">
+                        
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap Pembeli:</label>
+                            <input type="text" id="nama" name="nama_pembeli" placeholder="Masukkan nama lengkap Anda..." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Alamat Email:</label>
+                            <input type="email" id="email" name="email_pembeli" placeholder="contoh: nama@email.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="hp">Nomor WhatsApp / HP:</label>
+                            <input type="text" id="hp" name="no_hp" placeholder="08xxxxxxxxxx" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="produk_pilihan">Produk Sepatu yang Dipesan:</label>
+                            <select id="produk_pilihan" name="produk">
+                                <option value="Samba OG">Adidas Samba OG - Rp 2.200.000</option>
+                                <option value="Gazelle Indoor">Adidas Gazelle Indoor - Rp 1.900.000</option>
+                                <option value="Ultraboost Light">Adidas Ultraboost Light - Rp 3.300.000</option>
+                                <option value="Stan Smith">Adidas Stan Smith Classic - Rp 1.700.000</option>
+                                <option value="Campus 00s">Adidas Campus 00s - Rp 1.800.000</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ukuran_transaksi">Ukuran Sepatu (EU):</label>
+                            <select id="ukuran_transaksi" name="ukuran_sepatu">
+                                <option value="39">EU 39</option>
+                                <option value="40">EU 40</option>
+                                <option value="41">EU 41</option>
+                                <option value="42">EU 42</option>
+                                <option value="43">EU 43</option>
+                                <option value="44">EU 44</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Metode Pembayaran:</label>
+                            <input type="radio" id="bca" name="metode_pembayaran" value="BCA" checked>
+                            <label for="bca" style="display:inline; font-weight:normal;">Transfer Bank BCA</label><br>
+                            
+                            <input type="radio" id="mandiri" name="metode_pembayaran" value="Mandiri">
+                            <label for="mandiri" style="display:inline; font-weight:normal;">Transfer Bank Mandiri</label><br>
+
+                            <input type="radio" id="ewallet" name="metode_pembayaran" value="E-Wallet">
+                            <label for="ewallet" style="display:inline; font-weight:normal;">E-Wallet (Gopay / ShopeePay / QRIS)</label><br>
+
+                            <input type="radio" id="cod" name="metode_pembayaran" value="COD">
+                            <label for="cod" style="display:inline; font-weight:normal;">Cash on Delivery (COD)</label>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="alamat">Alamat Lengkap Pengiriman:</label>
+                            <textarea id="alamat" name="alamat_pengiriman" rows="3" placeholder="Masukkan jalan, no. rumah, RT/RW, kecamatan, kota..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit" onclick="alert('Pemesanan Berhasil Disimpan!'); return false;">Kirim Pemesanan</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- 4. HALAMAN TENTANG PERUSAHAAN -->
+            <section id="tentang">
+                <h2 class="section-title">Tentang Adidas Store</h2>
+                <div style="font-size: 14px; line-height: 1.6; color: #444;">
+                    <p><strong>Adidas Official Footwear Store</strong> adalah toko resmi berlisensi yang menghadirkan koleksi sepatu olahraga dan gaya hidup terkini dari merek global Adidas. Kami berkomitmen menyediakan produk 100% Original untuk mendukung aktivitas harian dan performa olahraga Anda.</p>
+                    <br>
+                    <p><strong>Visi Kami:</strong> Menjadi penyedia produk footwear Adidas terdepan di Indonesia yang memberikan kemudahan berbelanja online dengan jaminan kualitas terbaik.</p>
+                    <br>
+                    <p><strong>Layanan Utama:</strong> Jaminan garansi keaslian produk, pengiriman cepat ke seluruh wilayah Indonesia, serta layanan pelanggan yang responsif.</p>
+                </div>
+            </section>
+
+            <!-- 5. HALAMAN KONTAK KAMI / BIODATA MAHASISWA -->
+            <section id="kontak" style="margin-top: 30px;">
+                <h2 class="section-title">Kontak Kami & Biodata Pembuat</h2>
+                <div class="profile-box">
+                    <img src="https://www.image2url.com/r2/default/images/1796627327769-454b1415-5bbf-49c0-be05-dd4074556466.jpg" alt="Foto Mahasiswa">
+                    <div class="profile-info">
+                        <table>
+                            <tr>
+                                <td><strong>Nama Mahasiswa</strong></td>
+                                <td>: Leiss jadwa Nafie</td>
+                            </tr>
+                            <tr>
+                                <td><strong>NIM</strong></td>
+                                <td>: 10926019</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Prodi</strong></td>
+                                <td>: Manajemen Informatika</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Email</strong></td>
+                                <td>: leissjadwanafie21@gmail.com</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- SIDEBAR KANAN -->
+        <aside class="sidebar">
+            <h3>Informasi Toko</h3>
+            <p style="font-size: 13px; color: #555; line-height: 1.4;">
+                📍 <strong>Alamat Toko:</strong><br>
+                Jl. Ir. H. Juanda No.68, Lb. Siliwangi, Kecamatan Coblong, Kota Bandung, Jawa Barat 40132
+            </p>
+            <br>
+            <p style="font-size: 13px; color: #555;">
+                📞 <strong>Jam Operasional:</strong><br>
+                Senin - Minggu<br>10:00 - 22:00 WIB
+            </p>
+
+            <h3 style="margin-top: 25px;">Spesial Banner</h3>
+                  <div class="image-link-box">
+                <a href="#katalog">
+                    <img src="https://cdn.phototourl.com/anon/2026-12-07-7dfdd16b-65c1-44c5-87b3-d361c8ec36f2.jpg" alt="Banner Promo Adidas">
+                </a>
+        </div>
+        </aside>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Adidas Official Store - Tugas UTS Pemrograman Web 1 | Dosen: Syahrul Mauluddin, S.Kom, M.Kom</p>
+    </footer>
+
+</body>
+</html>
